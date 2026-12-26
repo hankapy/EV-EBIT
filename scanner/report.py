@@ -99,7 +99,9 @@ def _fmt_table(df: pd.DataFrame, new: set[str]) -> str:
     return head + "\n".join(lines) + "\n"
 
 
-def write_reports(all_df: pd.DataFrame, picks: pd.DataFrame, cfg: dict, meta: dict) -> Path:
+def write_reports(all_df: pd.DataFrame, picks: pd.DataFrame, cfg: dict,
+                  meta: dict) -> tuple[Path, set[str]]:
+    """Write Markdown and CSV reports. Returns the report path and the symbols new on the list."""
     out = Path(cfg["output"]["dir"])
     (out / "history").mkdir(parents=True, exist_ok=True)
     day = meta["date"]
@@ -142,7 +144,7 @@ def write_reports(all_df: pd.DataFrame, picks: pd.DataFrame, cfg: dict, meta: di
     )
     path = out / "latest.md"
     path.write_text("\n".join(md), encoding="utf-8")
-    return path
+    return path, new
 
 
 def today_iso() -> str:

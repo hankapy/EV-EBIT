@@ -1,6 +1,6 @@
 # EV/EBIT-skanneri – 2026-12-26
 
-Päivitetty 2026-12-26 11:15 UTC. Auki tänään: –.
+Päivitetty 2026-12-26 11:36 UTC. Auki tänään: –.
 
 Yhtiöitä seurannassa 643, joista EV/EBIT laskettu 634 yhtiölle. Suodattimet läpäisi **57** yhtiötä.
 

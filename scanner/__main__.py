@@ -10,6 +10,7 @@ from pathlib import Path
 from .fundamentals import FundamentalsCache, utc_now_iso
 from .fx import FX
 from .report import evaluate, screen, today_iso, write_reports
+from .site import write_site_data
 from .universe import build_companies, exchanges_open_today, fetch_quotes
 
 log = logging.getLogger("scanner")
@@ -52,10 +53,10 @@ def main(argv: list[str] | None = None) -> int:
 
     all_df = evaluate(companies, cache.data, fx)
     picks = screen(all_df, cfg["screen"])
-    path = write_reports(all_df, picks, cfg, {
-        "date": today_iso(), "updated": utc_now_iso(),
-        "open": open_today, "universe": len(companies),
-    })
+    meta = {"date": today_iso(), "updated": utc_now_iso(),
+            "open": open_today, "universe": len(companies)}
+    path, new = write_reports(all_df, picks, cfg, meta)
+    write_site_data(all_df, picks, new, cfg, meta)
     log.info("%d candidates, report written to %s", len(picks), path)
     return 0
 

@@ -4,7 +4,10 @@ Skannaa joka pörssipäivä **Helsingin, Tukholman, Oslon ja Kööpenhaminan** p
 yhtiöt, joiden **EV/EBIT** on matala. Tavoitteena on löytää mahdollisesti alihinnoiteltuja
 yhtiöitä jatkoanalyysiin.
 
-👉 **Tuorein raportti: [results/latest.md](results/latest.md)**
+👉 **Sovellus: https://hankapy.github.io/EV-EBIT/** – säädä seulonnan rajoja, suodata pörssin ja
+toimialan mukaan, järjestä sarakkeita ja avaa yhtiön tiedot ja EV/EBIT-historia.
+
+📄 Tuorein raportti tekstinä: [results/latest.md](results/latest.md)
 
 ## Mitä skanneri tekee
 
@@ -48,6 +51,19 @@ yhtiöitä jatkoanalyysiin.
 | `results/history/YYYY-MM-DD.csv` | Päivän ehdokkaat historiaksi |
 
 Rahamäärät raporteissa ovat miljoonia euroja.
+
+## Verkkosivu (GitHub Pages)
+
+Sivu on kansiossa `docs/`: yksi HTML-tiedosto (`docs/index.html`), joka lataa skannerin kirjoittamat
+tiedostot `docs/data/latest.json` (kaikki yhtiöt ja tunnusluvut) ja `docs/data/history.json`
+(jokaisen yhtiön EV/EBIT päivittäin). Seulonta tehdään selaimessa, joten rajoja voi säätää vapaasti.
+Näkymän asetukset tallentuvat osoiteriville, joten näkymän voi jakaa linkkinä; `#co=TIETO.HE`
+avaa suoraan yhtiön tiedot.
+
+Käyttöönotto: **Settings → Pages → Build and deployment → Source: Deploy from a branch →
+Branch: `main`, kansio `/docs` → Save.** Sivu päivittyy aina, kun päivittäinen ajo committaa uudet tiedot.
+
+Paikallinen esikatselu: `python -m http.server -d docs 8000` ja selaimella http://localhost:8000.
 
 ## Käyttö omalla koneella
 
@@ -99,7 +115,9 @@ scanner/
   metrics.py       laskenta (TTM-EBIT, EV, EV/EBIT, nimien normalisointi) – ei verkkoa
   fx.py            valuuttamuunnokset
   report.py        tunnusluvut, seulonta ja raportit
+  site.py          verkkosivun data (docs/data/*.json)
   __main__.py      komentorivi
+docs/              GitHub Pages -sovellus
 tests/             yksikkötestit laskennalle
 ```
 

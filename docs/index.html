@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV/EBIT-skanneri – Pohjoismaat</title>
+<meta name="description" content="Helsingin, Tukholman, Oslon ja Kööpenhaminan pörssien EV/EBIT-skanneri, päivittyy joka pörssipäivä.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23257de0'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='white'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='white'/%3E%3Crect x='21' y='6' width='4' height='19' rx='1' fill='white'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --surface-2: #f3f3f3;
+  --text: #191919;
+  --text-2: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10);
+  --accent: #257de0;
+  --accent-wash: rgba(37, 125, 224, 0.10);
+  --link: #1b64be;
+  --good-text: #006c10;
+  --bad-text: #c0302f;
+  --warning: #fbb315;
+  --warning-wash: rgba(251, 179, 21, 0.16);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --surface-2: #222222;
+    --text: #efefef;
+    --text-2: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.10);
+    --accent: #338ced;
+    --accent-wash: rgba(51, 140, 237, 0.16);
+    --link: #6aabf1;
+    --good-text: #53c556;
+    --bad-text: #eb6263;
+    --warning-wash: rgba(251, 179, 21, 0.14);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b;
+  --surface: #191919;
+  --surface-2: #222222;
+  --text: #efefef;
+  --text-2: #9c9c9c;
+  --grid: #303030;
+  --axis: #474747;
+  --border: rgba(255, 255, 255, 0.10);
+  --accent: #338ced;
+  --accent-wash: rgba(51, 140, 237, 0.16);
+  --link: #6aabf1;
+  --good-text: #53c556;
+  --bad-text: #eb6263;
+  --warning-wash: rgba(251, 179, 21, 0.14);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--page);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: var(--link); }
+button, input, select { font: inherit; color: inherit; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+header { padding: 24px 0 8px; }
+.top { display: flex; align-items: flex-start; gap: 16px; }
+.top h1 { font-size: 22px; margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+.top .sub { color: var(--text-2); margin-top: 2px; }
+.top .actions { margin-left: auto; display: flex; gap: 8px; }
+.icon-btn {
+  border: 1px solid var(--border); background: var(--surface); border-radius: 8px;
+  height: 34px; min-width: 34px; padding: 0 10px; cursor: pointer; display: inline-flex;
+  align-items: center; gap: 6px; text-decoration: none; color: var(--text);
+}
+.icon-btn:hover { background: var(--surface-2); }
+
+/* Stat tiles */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.tile .label { color: var(--text-2); font-size: 13px; }
+.tile .value { font-size: 28px; font-weight: 600; margin-top: 2px; }
+.tile .note { color: var(--text-2); font-size: 12px; margin-top: 2px; }
+
+/* Filters */
+.filters {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; display: grid; gap: 14px;
+}
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.search {
+  flex: 1 1 220px; min-width: 180px; height: 36px; border: 1px solid var(--border);
+  border-radius: 8px; padding: 0 12px; background: var(--page);
+}
+select {
+  height: 36px; border: 1px solid var(--border); border-radius: 8px; padding: 0 8px;
+  background: var(--page);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  border: 1px solid var(--border); background: var(--page); border-radius: 999px;
+  height: 32px; padding: 0 12px; cursor: pointer; white-space: nowrap;
+}
+.chip .n { color: var(--text-2); margin-left: 4px; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { background: var(--accent-wash); border-color: var(--accent); font-weight: 600; }
+.sliders { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.slider label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-2); }
+.slider label b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.slider input[type=range] { width: 100%; accent-color: var(--accent); }
+.checks { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.checks label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.checks input { accent-color: var(--accent); width: 16px; height: 16px; }
+.link-btn { background: none; border: 0; color: var(--link); cursor: pointer; padding: 0; text-decoration: underline; }
+.checks .spacer { margin-left: auto; display: flex; gap: 16px; }
+
+/* Table */
+.table-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin: 16px 0; overflow: hidden; }
+.table-head { display: flex; align-items: baseline; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--grid); }
+.table-head h2 { font-size: 15px; margin: 0; font-weight: 600; }
+.table-head .muted { color: var(--text-2); }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 10px; text-align: left; white-space: nowrap; }
+th { font-size: 12px; font-weight: 600; color: var(--text-2); border-bottom: 1px solid var(--grid); position: sticky; top: 0; background: var(--surface); }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+th button { all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+th[aria-sort] button { color: var(--text); }
+th .arrow { font-size: 10px; width: 8px; }
+tbody tr { border-bottom: 1px solid var(--grid); cursor: pointer; }
+tbody tr:last-child { border-bottom: 0; }
+tbody tr:hover { background: var(--surface-2); }
+tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+td.rank { color: var(--text-2); width: 36px; font-variant-numeric: tabular-nums; }
+.co { display: flex; flex-direction: column; max-width: 300px; }
+.co .nm { overflow: hidden; text-overflow: ellipsis; font-weight: 550; }
+.co .sym { color: var(--text-2); font-size: 12px; display: flex; gap: 6px; align-items: center; }
+.badge { font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 999px; border: 1px solid var(--border); color: var(--text); white-space: nowrap; }
+.badge.new { background: var(--accent-wash); border-color: var(--accent); }
+.badge.warn { background: var(--warning-wash); border-color: var(--warning); }
+.evcell { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.evcell b { font-weight: 650; min-width: 34px; text-align: right; }
+.evbar { width: 72px; height: 8px; display: flex; }
+.evbar span { display: block; height: 8px; background: var(--accent); border-radius: 0 4px 4px 0; }
+.pos { color: var(--good-text); }
+.neg { color: var(--bad-text); }
+.empty { padding: 40px 16px; text-align: center; color: var(--text-2); }
+.more { padding: 12px 16px; border-top: 1px solid var(--grid); text-align: center; }
+
+/* Drawer */
+.scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.scrim.open { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: var(--surface);
+  box-shadow: var(--shadow); transform: translateX(100%); transition: transform .2s ease;
+  overflow-y: auto; padding: 20px 22px 32px; z-index: 10;
+}
+.drawer.open { transform: none; }
+.drawer h2 { margin: 0; font-size: 20px; padding-right: 40px; }
+.drawer .close { position: absolute; top: 16px; right: 16px; }
+.drawer .meta { color: var(--text-2); margin-top: 4px; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+.kpi { background: var(--page); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.kpi .label { color: var(--text-2); font-size: 12px; }
+.kpi .value { font-size: 18px; font-weight: 600; margin-top: 2px; }
+.kpi.hero .value { font-size: 26px; }
+.drawer h3 { font-size: 14px; margin: 22px 0 8px; }
+.notes { margin: 0; padding-left: 18px; }
+.notes li { margin: 4px 0; }
+.dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; }
+.dl dt { color: var(--text-2); }
+.dl dd { margin: 0; font-variant-numeric: tabular-nums; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.tip {
+  position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+  box-shadow: var(--shadow); border-radius: 8px; padding: 6px 10px; font-size: 12px; white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 10px)); display: none;
+}
+.tip b { display: block; font-size: 14px; }
+.tip span { color: var(--text-2); }
+.hint { color: var(--text-2); font-size: 13px; }
+details.about { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
+details.about summary { cursor: pointer; font-weight: 600; }
+footer { color: var(--text-2); font-size: 12px; padding: 8px 0 40px; }
+
+@media (max-width: 980px) {
+  .sliders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .wrap { padding: 0 12px; }
+  .col-sector, .col-nd, .col-growth, .col-days, .col-ex { display: none; }
+  .evbar { display: none; }
+  .co { max-width: 170px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .top .actions .txt { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .drawer, .scrim { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div>
+        <h1>EV/EBIT-skanneri</h1>
+        <div class="sub" id="sub">Helsinki · Tukholma · Oslo · Kööpenhamina</div>
+      </div>
+      <div class="actions">
+        <button class="icon-btn" id="csv" title="Lataa näkymä CSV-tiedostona">⤓ <span class="txt">CSV</span></button>
+        <button class="icon-btn" id="theme" title="Vaihda teema" aria-label="Vaihda vaalea tai tumma teema">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="tiles" aria-label="Yhteenveto">
+    <div class="tile"><div class="label">Ehdokkaita näkymässä</div><div class="value" id="t-count">–</div><div class="note" id="t-count-note"></div></div>
+    <div class="tile"><div class="label">Mediaani EV/EBIT</div><div class="value" id="t-median">–</div><div class="note">näkymän yhtiöt</div></div>
+    <div class="tile"><div class="label">Uusia seulan listalla</div><div class="value" id="t-new">–</div><div class="note">edelliseen ajoon verrattuna</div></div>
+    <div class="tile"><div class="label">Yhtiöitä seurannassa</div><div class="value" id="t-universe">–</div><div class="note" id="t-universe-note"></div></div>
+  </section>
+
+  <section class="filters" aria-label="Suodattimet">
+    <div class="row">
+      <input class="search" id="q" type="search" placeholder="Hae yhtiötä tai tunnusta…" aria-label="Hae yhtiötä">
+      <div class="chips" id="ex-chips" role="group" aria-label="Pörssi"></div>
+      <select id="sector" aria-label="Toimiala"></select>
+    </div>
+    <div class="sliders">
+      <div class="slider"><label for="s-ev">EV/EBIT enintään <b id="v-ev"></b></label><input id="s-ev" type="range" min="2" max="30" step="0.5"></div>
+      <div class="slider"><label for="s-margin">EBIT-marginaali vähintään <b id="v-margin"></b></label><input id="s-margin" type="range" min="0" max="40" step="1"></div>
+      <div class="slider"><label for="s-nd">Nettovelka/EBIT enintään <b id="v-nd"></b></label><input id="s-nd" type="range" min="0" max="10" step="0.5"></div>
+      <div class="slider"><label for="s-growth">EBIT-muutos vähintään <b id="v-growth"></b></label><input id="s-growth" type="range" min="-100" max="50" step="5"></div>
+      <div class="slider"><label for="s-mcap">Markkina-arvo vähintään <b id="v-mcap"></b></label><input id="s-mcap" type="range" min="0" max="7" step="1"></div>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="c-warn"> Piilota ⚠ tarkistettavat</label>
+      <label><input type="checkbox" id="c-new"> Vain uudet</label>
+      <label><input type="checkbox" id="c-all"> Ohita seulonta (näytä kaikki yhtiöt)</label>
+      <span class="spacer"><button class="link-btn" id="reset">Palauta oletukset</button></span>
+    </div>
+  </section>
+
+  <section class="table-card">
+    <div class="table-head"><h2 id="table-title">Ehdokkaat</h2><span class="muted" id="table-note"></span></div>
+    <div class="scroll">
+      <table>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty" hidden>Yksikään yhtiö ei läpäise valittuja suodattimia. Löysää rajoja.</div>
+    <div class="more" id="more" hidden><button class="link-btn" id="more-btn"></button></div>
+  </section>
+
+  <details class="about">
+    <summary>Miten luvut lasketaan?</summary>
+    <ul class="notes">
+      <li><b>EV</b> = markkina-arvo + korolliset velat (sis. vuokravelat) + määräysvallattomat osuudet − käteinen ja lyhytaikaiset sijoitukset.</li>
+      <li><b>EBIT</b> = liikevoitto viimeiseltä neljältä kvartaalilta. Merkintä <span class="badge">FY</span> = viimeisin tilikausi, koska neljää peräkkäistä kvartaalia ei ollut saatavilla.</li>
+      <li><span class="badge warn">⚠ tarkista</span> = yksi kvartaali on yli 60 % vuoden EBITistä (kertaerä?) tai EBIT-marginaali on yli 50 %.</li>
+      <li><span class="badge new">Uusi</span> = nousi oletusseulan listalle viimeisimmässä ajossa.</li>
+      <li>Saman yhtiön osakelajit on yhdistetty ja kaksoislistatut yhtiöt näytetään vain kerran. Rahoitusala ei ole mukana.</li>
+      <li>Rahamäärät miljoonina euroina. Data: Yahoo Finance, päivitys joka pörssipäivä pörssien sulkeuduttua.</li>
+    </ul>
+  </details>
+
+  <footer>
+    Luvut on laskettu automaattisesti ja voivat sisältää virheitä. Tarkista aina yhtiön omista raporteista. Ei sijoitussuositus.
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
+  <button class="icon-btn close" id="d-close" aria-label="Sulje">✕</button>
+  <h2 id="d-title"></h2>
+  <div class="meta" id="d-meta"></div>
+  <div class="kpis" id="d-kpis"></div>
+  <h3>EV/EBIT päivittäin</h3>
+  <div class="chart" id="d-chart"></div>
+  <h3>Huomioita</h3>
+  <ul class="notes" id="d-notes"></ul>
+  <h3>Tiedot</h3>
+  <dl class="dl" id="d-dl"></dl>
+  <h3>Linkit</h3>
+  <div class="row" id="d-links"></div>
+</aside>
+
+<script>
+"use strict";
+const EX = { HEL: "Helsinki", STO: "Tukholma", OSL: "Oslo", CPH: "Kööpenhamina" };
+const SECTOR = {
+  "Basic Materials": "Perusteollisuus", "Communication Services": "Viestintäpalvelut",
+  "Consumer Cyclical": "Kestokulutustavarat", "Consumer Defensive": "Päivittäistavarat",
+  "Energy": "Energia", "Healthcare": "Terveydenhuolto", "Industrials": "Teollisuus",
+  "Real Estate": "Kiinteistöt", "Technology": "Teknologia", "Utilities": "Yhdyskuntapalvelut",
+};
+const MCAP_STEPS = [0, 50, 100, 250, 500, 1000, 5000, 20000];
+const PAGE = 200;
+
+const nf = (d) => new Intl.NumberFormat("fi-FI", { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (v, d = 0) => (v == null || Number.isNaN(v) ? "–" : nf(d).format(v));
+const pct = (v, d = 0) => (v == null ? "–" : nf(d).format(v * 100) + " %");
+const fmtDate = (iso) => { const [y, m, d] = iso.split("-"); return `${+d}.${+m}.${y}`; };
+const $ = (id) => document.getElementById(id);
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) e.append(k);
+  return e;
+}
+
+let DATA = null, HISTORY = null, DEFAULTS = null, state = null, shown = PAGE, openSym = null;
+
+const COLS = [
+  { key: "rank", label: "#", cls: "rank", sort: false },
+  { key: "name", label: "Yhtiö", sort: true, type: "str" },
+  { key: "exchange", label: "Pörssi", cls: "col-ex", sort: true, type: "str" },
+  { key: "sector", label: "Toimiala", cls: "col-sector", sort: true, type: "str" },
+  { key: "market_cap_meur", label: "Mcap M€", num: true, sort: true },
+  { key: "ev_ebit", label: "EV/EBIT", num: true, sort: true },
+  { key: "ebit_margin", label: "EBIT-%", num: true, sort: true },
+  { key: "net_debt_to_ebit", label: "Nettovelka/EBIT", cls: "col-nd", num: true, sort: true },
+  { key: "ebit_growth", label: "EBIT-muutos", cls: "col-growth", num: true, sort: true },
+  { key: "days_on_list", label: "Pv listalla", cls: "col-days", num: true, sort: true },
+];
+
+function defaultState() {
+  return {
+    q: "", ex: "ALL", sector: "",
+    ev: DEFAULTS.max_ev_ebit, margin: Math.round(DEFAULTS.min_ebit_margin * 100),
+    nd: DEFAULTS.max_net_debt_to_ebit, growth: Math.round(DEFAULTS.min_ebit_growth * 100),
+    mcap: Math.max(0, MCAP_STEPS.indexOf(DEFAULTS.min_market_cap_meur)),
+    warn: false, onlyNew: false, all: false, sort: "ev_ebit", dir: 1,
+  };
+}
+function readHash() {
+  const s = defaultState();
+  const p = new URLSearchParams(location.hash.slice(1));
+  for (const k of Object.keys(s)) {
+    if (!p.has(k)) continue;
+    const v = p.get(k), d = s[k];
+    s[k] = typeof d === "number" ? Number(v) : typeof d === "boolean" ? v === "1" : v;
+  }
+  return s;
+}
+function writeHash() {
+  const d = defaultState(), p = new URLSearchParams();
+  for (const [k, v] of Object.entries(state)) {
+    if (v !== d[k]) p.set(k, typeof v === "boolean" ? (v ? "1" : "0") : v);
+  }
+  if (openSym) p.set("co", openSym);
+  const h = p.toString();
+  history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+}
+
+function passes(c, s, ignoreEx) {
+  if (!ignoreEx && s.ex !== "ALL" && c.exchange !== s.ex) return false;
+  if (s.sector && c.sector !== s.sector) return false;
+  if (s.q) {
+    const q = s.q.toLowerCase();
+    if (!c.name.toLowerCase().includes(q) && !c.symbol.toLowerCase().includes(q)
+        && !(c.share_classes || "").toLowerCase().includes(q)) return false;
+  }
+  if (c.market_cap_meur < MCAP_STEPS[s.mcap]) return false;
+  if (s.onlyNew && !c.new) return false;
+  if (s.warn && c.warnings) return false;
+  if (s.all) return true;
+  if (c.ev_ebit == null || c.ev_ebit <= 0 || c.ev_ebit > s.ev) return false;
+  if ((c.ebit_margin ?? 0) < s.margin / 100) return false;
+  if (s.nd < 10 && (c.net_debt_to_ebit == null || c.net_debt_to_ebit > s.nd)) return false;
+  if (s.growth > -100 && c.ebit_growth != null && c.ebit_growth < s.growth / 100) return false;
+  if (c.no_balance_sheet) return false;
+  return true;
+}
+
+function sorted(list) {
+  const col = COLS.find((c) => c.key === state.sort) || COLS[5];
+  const dir = state.dir;
+  return list.slice().sort((a, b) => {
+    let x = a[col.key], y = b[col.key];
+    if (col.key === "sector") { x = SECTOR[x] || x; y = SECTOR[y] || y; }
+    if (col.key === "exchange") { x = EX[x]; y = EX[y]; }
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;  // empty values always last
+    if (y == null) return -1;
+    if (col.type === "str") return dir * String(x).localeCompare(String(y), "fi");
+    return dir * (x - y);
+  });
+}
+
+function median(xs) {
+  const v = xs.filter((x) => x != null && x > 0).sort((a, b) => a - b);
+  if (!v.length) return null;
+  const m = Math.floor(v.length / 2);
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+}
+
+/* ---------- rendering ---------- */
+function syncControls() {
+  $("q").value = state.q;
+  $("sector").value = state.sector;
+  $("s-ev").value = state.ev; $("v-ev").textContent = fmt(state.ev, 1);
+  $("s-margin").value = state.margin; $("v-margin").textContent = state.margin + " %";
+  $("s-nd").value = state.nd; $("v-nd").textContent = state.nd >= 10 ? "ei rajaa" : fmt(state.nd, 1);
+  $("s-growth").value = state.growth; $("v-growth").textContent = state.growth <= -100 ? "ei rajaa" : (state.growth > 0 ? "+" : "") + state.growth + " %";
+  $("s-mcap").value = state.mcap; $("v-mcap").textContent = MCAP_STEPS[state.mcap] ? fmt(MCAP_STEPS[state.mcap]) + " M€" : "ei rajaa";
+  $("c-warn").checked = state.warn; $("c-new").checked = state.onlyNew; $("c-all").checked = state.all;
+  for (const s of document.querySelectorAll(".sliders input")) s.disabled = state.all && s.id !== "s-mcap";
+}
+
+function renderChips() {
+  const box = $("ex-chips");
+  box.replaceChildren();
+  const base = DATA.companies.filter((c) => passes(c, state, true));
+  const opts = [["ALL", "Kaikki", base.length]].concat(
+    Object.keys(EX).map((k) => [k, EX[k], base.filter((c) => c.exchange === k).length]));
+  for (const [k, label, n] of opts) {
+    const b = el("button", { class: "chip", "aria-pressed": String(state.ex === k), type: "button",
+      onclick: () => { state.ex = k; update(); } }, label, el("span", { class: "n", text: n }));
+    box.append(b);
+  }
+}
+
+function renderHead() {
+  const tr = $("thead");
+  tr.replaceChildren();
+  for (const c of COLS) {
+    const th = el("th", { class: [c.cls, c.num ? "num" : ""].filter(Boolean).join(" "), scope: "col" });
+    if (c.sort) {
+      const active = state.sort === c.key;
+      if (active) th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending");
+      th.append(el("button", { type: "button", onclick: () => {
+        if (state.sort === c.key) state.dir = -state.dir;
+        else { state.sort = c.key; state.dir = c.type === "str" || c.key === "ev_ebit" || c.key === "net_debt_to_ebit" ? 1 : -1; }
+        update();
+      } }, c.label, el("span", { class: "arrow", text: active ? (state.dir > 0 ? "▲" : "▼") : "" })));
+    } else th.textContent = c.label;
+    tr.append(th);
+  }
+}
+
+function signed(v) {
+  if (v == null) return el("span", { text: "–" });
+  return el("span", { class: v >= 0 ? "pos" : "neg", text: (v > 0 ? "+" : v < 0 ? "−" : "") + nf(0).format(Math.abs(v) * 100) + " %" });
+}
+
+function renderRows(list) {
+  const tb = $("tbody");
+  tb.replaceChildren();
+  const maxBar = Math.max(state.all ? 30 : state.ev, 1);
+  list.slice(0, shown).forEach((c, i) => {
+    const badges = [];
+    if (c.new) badges.push(el("span", { class: "badge new", text: "Uusi" }));
+    if (c.warnings) badges.push(el("span", { class: "badge warn", text: "⚠ tarkista" }));
+    if (c.ebit_source === "FY") badges.push(el("span", { class: "badge", text: "FY", title: "EBIT viimeisestä tilikaudesta" }));
+    const ev = c.ev_ebit;
+    const w = ev != null && ev > 0 ? Math.min(ev / maxBar, 1) * 72 : 0;
+    const tr = el("tr", { tabindex: "0", onclick: () => openDrawer(c),
+      onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDrawer(c); } } },
+      el("td", { class: "rank", text: i + 1 }),
+      el("td", {}, el("div", { class: "co" },
+        el("span", { class: "nm", text: c.name, title: c.name }),
+        el("span", { class: "sym" }, el("span", { text: c.symbol }), ...badges))),
+      el("td", { class: "col-ex", text: EX[c.exchange] || c.exchange }),
+      el("td", { class: "col-sector", text: SECTOR[c.sector] || c.sector }),
+      el("td", { class: "num", text: fmt(c.market_cap_meur) }),
+      el("td", { class: "num" }, el("div", { class: "evcell" },
+        el("b", { text: ev == null ? "–" : ev <= 0 ? "neg." : fmt(ev, 1) }),
+        el("span", { class: "evbar", "aria-hidden": "true" }, el("span", { style: `width:${w}px` })))),
+      el("td", { class: "num", text: pct(c.ebit_margin) }),
+      el("td", { class: "num col-nd", text: fmt(c.net_debt_to_ebit, 1) }),
+      el("td", { class: "num col-growth" }, signed(c.ebit_growth)),
+      el("td", { class: "num col-days", text: c.days_on_list || "–" }));
+    tb.append(tr);
+  });
+  $("empty").hidden = list.length > 0;
+  const rest = list.length - shown;
+  $("more").hidden = rest <= 0;
+  if (rest > 0) $("more-btn").textContent = `Näytä lisää (${rest} jäljellä)`;
+}
+
+let current = [];
+function update() {
+  syncControls();
+  renderChips();
+  renderHead();
+  current = sorted(DATA.companies.filter((c) => passes(c, state, false)));
+  renderRows(current);
+  $("t-count").textContent = fmt(current.length);
+  $("t-count-note").textContent = state.all ? "seulonta ohitettu" : `oletusseulalla ${DATA.meta.picks}`;
+  $("t-median").textContent = fmt(median(current.map((c) => c.ev_ebit)), 1);
+  $("t-new").textContent = fmt(DATA.companies.filter((c) => c.new).length);
+  $("table-title").textContent = state.all ? "Kaikki yhtiöt" : "Ehdokkaat";
+  const exName = state.ex === "ALL" ? "kaikki pörssit" : EX[state.ex];
+  $("table-note").textContent = `${fmt(current.length)} yhtiötä · ${exName}`;
+  writeHash();
+}
+
+/* ---------- drawer ---------- */
+let lastFocus = null;
+async function openDrawer(c) {
+  lastFocus = document.activeElement;
+  openSym = c.symbol;
+  writeHash();
+  $("d-title").textContent = c.name;
+  $("d-meta").textContent = `${c.symbol} · ${EX[c.exchange]} · ${SECTOR[c.sector] || c.sector} · kurssi ${fmt(c.price, 2)} ${c.currency}`;
+
+  const k = $("d-kpis");
+  k.replaceChildren();
+  const kpi = (label, value, hero) => k.append(el("div", { class: "kpi" + (hero ? " hero" : "") },
+    el("div", { class: "label", text: label }), el("div", { class: "value", text: value })));
+  kpi("EV/EBIT", c.ev_ebit == null ? "–" : fmt(c.ev_ebit, 1), true);
+  kpi("EBIT-tuotto", c.ev_ebit > 0 ? pct(1 / c.ev_ebit, 1) : "–");
+  kpi("EBIT-marginaali", pct(c.ebit_margin, 1));
+  kpi("Markkina-arvo", fmt(c.market_cap_meur) + " M€");
+  kpi("EV", fmt(c.ev_meur) + " M€");
+  kpi("EBIT (12 kk)", fmt(c.ebit_meur, 1) + " M€");
+
+  const notes = $("d-notes");
+  notes.replaceChildren();
+  const note = (t) => notes.append(el("li", { text: t }));
+  if (c.warnings.includes("one_quarter")) note("Yksi kvartaali muodostaa yli 60 % vuoden EBITistä – mahdollinen kertaerä (esim. myyntivoitto tai lisenssitulo).");
+  if (c.warnings.includes("high_margin")) note("EBIT-marginaali on yli 50 %. Tavallista esim. öljyntuottajilla, mutta voi myös viitata kertaerään.");
+  if (c.ebit_source === "FY") note(`EBIT on tilikaudelta, joka päättyi ${fmtDate(c.ebit_period_end)} (neljää peräkkäistä kvartaalia ei saatavilla).`);
+  if (c.net_debt_to_ebit != null && c.net_debt_to_ebit < 0) note("Yhtiöllä on nettokassaa: käteistä enemmän kuin korollista velkaa.");
+  if (c.ebit_growth != null && c.ebit_growth < -0.15) note(`EBIT laski ${pct(-c.ebit_growth)} edellisestä tilikaudesta.`);
+  if (c.sector === "Energy" || c.sector === "Basic Materials") note("Syklinen toimiala: matala EV/EBIT voi kertoa suhdannehuipusta.");
+  if (c.share_classes && c.share_classes.includes(" ")) note(`Osakelajit yhdistetty: ${c.share_classes}.`);
+  if (!notes.children.length) note("Ei automaattisia huomioita.");
+
+  const dl = $("d-dl");
+  dl.replaceChildren();
+  const row = (t, v) => dl.append(el("dt", { text: t }), el("dd", { text: v }));
+  row("Liikevaihto (12 kk)", fmt(c.revenue_meur) + " M€");
+  row("Nettovelka / EBIT", fmt(c.net_debt_to_ebit, 1));
+  row("EBIT-muutos (tilikausi)", c.ebit_growth == null ? "–" : (c.ebit_growth > 0 ? "+" : "") + pct(c.ebit_growth));
+  row("EBIT-jakso päättyi", c.ebit_period_end ? fmtDate(c.ebit_period_end) + (c.ebit_source === "4Q" ? " (4 kvartaalia)" : " (tilikausi)") : "–");
+  row("Taseen päivä", c.balance_date ? fmtDate(c.balance_date) : "–");
+  row("Päivävaihto (ka.)", fmt(c.turnover_keur) + " t€");
+  row("Päiviä seulan listalla", String(c.days_on_list || 0));
+
+  const links = $("d-links");
+  links.replaceChildren(
+    el("a", { class: "icon-btn", href: `https://finance.yahoo.com/quote/${encodeURIComponent(c.symbol)}`, target: "_blank", rel: "noopener", text: "Yahoo Finance ↗" }),
+    el("a", { class: "icon-btn", href: `https://www.google.com/search?q=${encodeURIComponent(c.name + " investor relations")}`, target: "_blank", rel: "noopener", text: "Sijoittajasivut ↗" }));
+
+  $("drawer").classList.add("open");
+  $("drawer").setAttribute("aria-hidden", "false");
+  $("scrim").classList.add("open");
+  $("d-close").focus();
+
+  $("d-chart").replaceChildren(el("div", { class: "hint", text: "Ladataan historiaa…" }));
+  if (!HISTORY) {
+    try { HISTORY = await (await fetch("data/history.json", { cache: "no-cache" })).json(); }
+    catch { HISTORY = { dates: [], series: {} }; }
+  }
+  drawChart(c);
+}
+function closeDrawer() {
+  openSym = null;
+  writeHash();
+  $("drawer").classList.remove("open");
+  $("drawer").setAttribute("aria-hidden", "true");
+  $("scrim").classList.remove("open");
+  if (lastFocus) lastFocus.focus();
+}
+
+/* ---------- history chart ---------- */
+const NS = "http://www.w3.org/2000/svg";
+function sv(tag, attrs = {}) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+}
+function niceMax(v) {
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p;
+  return 10 * p;
+}
+let chartFor = null;
+function drawChart(c) {
+  chartFor = c;
+  const box = $("d-chart");
+  box.replaceChildren();
+  const vals = (HISTORY.series[c.symbol] || []);
+  const pts = HISTORY.dates.map((d, i) => ({ d, v: vals[i] })).filter((p) => p.v != null && p.v > 0);
+  if (pts.length < 2) {
+    const first = pts[0];
+    box.append(el("div", { class: "hint", text: first
+      ? `Historiaa kertyy joka pörssipäivä. Ensimmäinen havainto ${fmtDate(first.d)}: ${fmt(first.v, 1)}.`
+      : "Ei historiatietoa vielä." }));
+    return;
+  }
+  const W = Math.max(box.clientWidth, 280), H = 200;
+  const m = { l: 34, r: 44, t: 12, b: 26 };
+  const t0 = Date.parse(pts[0].d), t1 = Date.parse(pts[pts.length - 1].d);
+  const limit = state.all ? null : state.ev;
+  const yMax = niceMax(Math.max(...pts.map((p) => p.v), limit || 0) * 1.1);
+  const x = (d) => m.l + (t1 === t0 ? 0 : (Date.parse(d) - t0) / (t1 - t0)) * (W - m.l - m.r);
+  const y = (v) => m.t + (1 - v / yMax) * (H - m.t - m.b);
+
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, height: H, tabindex: "0", role: "img",
+    "aria-label": `EV/EBIT ${fmtDate(pts[0].d)}–${fmtDate(pts[pts.length - 1].d)}, viimeisin ${fmt(pts[pts.length - 1].v, 1)}` });
+  for (let i = 0; i <= 4; i++) {
+    const v = (yMax / 4) * i, yy = y(v);
+    svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: yy, y2: yy, stroke: i ? "var(--grid)" : "var(--axis)", "stroke-width": 1 }));
+    const t = sv("text", { x: m.l - 6, y: yy + 4, "text-anchor": "end", "font-size": 11, fill: "var(--text-2)" });
+    t.textContent = fmt(v, yMax < 10 ? 1 : 0);
+    svg.append(t);
+  }
+  for (const p of [pts[0], pts[pts.length - 1]]) {
+    const t = sv("text", { x: x(p.d), y: H - 6, "text-anchor": p === pts[0] ? "start" : "end", "font-size": 11, fill: "var(--text-2)" });
+    t.textContent = fmtDate(p.d);
+    svg.append(t);
+  }
+  if (limit) {
+    svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: y(limit), y2: y(limit), stroke: "var(--text-2)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
+    const t = sv("text", { x: W - m.r + 4, y: y(limit) + 4, "font-size": 11, fill: "var(--text-2)" });
+    t.textContent = "raja " + fmt(limit, 1);
+    svg.append(t);
+  }
+  const path = pts.map((p, i) => `${i ? "L" : "M"}${x(p.d).toFixed(1)},${y(p.v).toFixed(1)}`).join("");
+  svg.append(sv("path", { d: path, fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  const last = pts[pts.length - 1];
+  svg.append(sv("circle", { cx: x(last.d), cy: y(last.v), r: 4, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2 }));
+  if (!limit || Math.abs(y(limit) - y(last.v)) > 14) {
+    const t = sv("text", { x: x(last.d) + 8, y: y(last.v) + 4, "font-size": 12, "font-weight": 600, fill: "var(--text)" });
+    t.textContent = fmt(last.v, 1);
+    svg.append(t);
+  }
+
+  const cross = sv("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" });
+  const dot = sv("circle", { r: 4, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden" });
+  svg.append(cross, dot);
+  const tip = el("div", { class: "tip" });
+  box.append(svg, tip);
+
+  let idx = pts.length - 1;
+  const show = (i) => {
+    idx = Math.max(0, Math.min(pts.length - 1, i));
+    const p = pts[idx], px = x(p.d), py = y(p.v);
+    cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.setAttribute("visibility", "visible");
+    dot.setAttribute("cx", px); dot.setAttribute("cy", py); dot.setAttribute("visibility", "visible");
+    tip.replaceChildren(el("b", { text: "EV/EBIT " + fmt(p.v, 1) }), el("span", { text: fmtDate(p.d) }));
+    const scale = box.clientWidth / W;
+    tip.style.left = `${Math.min(Math.max(px * scale, 60), box.clientWidth - 60)}px`;
+    tip.style.top = `${py * scale}px`;
+    tip.style.display = "block";
+  };
+  const hide = () => { cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); tip.style.display = "none"; };
+  svg.addEventListener("pointermove", (e) => {
+    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * (W / r.width);
+    let best = 0, bd = Infinity;
+    pts.forEach((p, i) => { const d = Math.abs(x(p.d) - px); if (d < bd) { bd = d; best = i; } });
+    show(best);
+  });
+  svg.addEventListener("pointerleave", hide);
+  svg.addEventListener("focus", () => show(idx));
+  svg.addEventListener("blur", hide);
+  svg.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(idx - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); show(idx + 1); }
+  });
+
+  const tbl = el("details", {}, el("summary", { class: "hint", text: "Näytä taulukkona" }));
+  const t = el("table", {}, el("thead", {}, el("tr", {}, el("th", { text: "Päivä" }), el("th", { class: "num", text: "EV/EBIT" }))));
+  const tbody = el("tbody");
+  pts.slice().reverse().forEach((p) => tbody.append(el("tr", {}, el("td", { text: fmtDate(p.d) }), el("td", { class: "num", text: fmt(p.v, 1) }))));
+  t.append(tbody);
+  tbl.append(t);
+  box.append(tbl);
+}
+
+/* ---------- CSV export ---------- */
+function exportCsv() {
+  const keys = ["name", "symbol", "exchange", "sector", "market_cap_meur", "ev_meur", "ebit_meur", "ev_ebit",
+    "ebit_margin", "net_debt_to_ebit", "ebit_growth", "ebit_source", "warnings", "new", "days_on_list"];
+  const q = (v) => (v == null ? "" : /[",;\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+  const lines = [keys.join(",")].concat(current.map((c) => keys.map((k) => q(c[k])).join(",")));
+  const a = el("a", { href: URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" })),
+    download: `ev-ebit-${DATA.meta.date}.csv` });
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ---------- theme ---------- */
+function applyTheme(t) {
+  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+}
+applyTheme(localStorage.getItem("theme"));
+$("theme").addEventListener("click", () => {
+  const dark = document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  const t = dark ? "light" : "dark";
+  localStorage.setItem("theme", t);
+  applyTheme(t);
+});
+
+/* ---------- init ---------- */
+function bind() {
+  let qTimer;
+  $("q").addEventListener("input", (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value.trim(); shown = PAGE; update(); }, 120); });
+  $("sector").addEventListener("change", (e) => { state.sector = e.target.value; update(); });
+  const slide = (id, key) => $(id).addEventListener("input", (e) => { state[key] = Number(e.target.value); shown = PAGE; update(); });
+  slide("s-ev", "ev"); slide("s-margin", "margin"); slide("s-nd", "nd"); slide("s-growth", "growth"); slide("s-mcap", "mcap");
+  $("c-warn").addEventListener("change", (e) => { state.warn = e.target.checked; update(); });
+  $("c-new").addEventListener("change", (e) => { state.onlyNew = e.target.checked; update(); });
+  $("c-all").addEventListener("change", (e) => { state.all = e.target.checked; shown = PAGE; update(); });
+  $("reset").addEventListener("click", () => { state = defaultState(); shown = PAGE; update(); });
+  $("more-btn").addEventListener("click", () => { shown += PAGE; renderRows(current); });
+  $("csv").addEventListener("click", exportCsv);
+  $("d-close").addEventListener("click", closeDrawer);
+  $("scrim").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("drawer").classList.contains("open")) closeDrawer(); });
+  let rTimer;
+  window.addEventListener("resize", () => { clearTimeout(rTimer); rTimer = setTimeout(() => { if (chartFor && $("drawer").classList.contains("open")) drawChart(chartFor); }, 150); });
+}
+
+async function init() {
+  try {
+    DATA = await (await fetch("data/latest.json", { cache: "no-cache" })).json();
+  } catch (e) {
+    $("empty").hidden = false;
+    $("empty").textContent = "Dataa ei voitu ladata. Yritä myöhemmin uudelleen.";
+    return;
+  }
+  DEFAULTS = DATA.meta.defaults;
+  const m = DATA.meta;
+  const open = Object.entries(m.open).filter(([, o]) => o).map(([k]) => EX[k]);
+  $("sub").textContent = `Helsinki · Tukholma · Oslo · Kööpenhamina — päivitetty ${fmtDate(m.date)}` +
+    (open.length ? ` (kauppaa: ${open.join(", ")})` : " (pörssit kiinni)");
+  $("t-universe").textContent = fmt(m.universe);
+  $("t-universe-note").textContent = `EV/EBIT laskettu ${fmt(m.evaluated)} yhtiölle`;
+  const sel = $("sector");
+  sel.append(el("option", { value: "", text: "Kaikki toimialat" }));
+  [...new Set(DATA.companies.map((c) => c.sector))]
+    .sort((a, b) => (SECTOR[a] || a).localeCompare(SECTOR[b] || b, "fi"))
+    .forEach((s) => sel.append(el("option", { value: s, text: SECTOR[s] || s })));
+  state = readHash();
+  const co = new URLSearchParams(location.hash.slice(1)).get("co");
+  bind();
+  update();
+  const target = co && DATA.companies.find((c) => c.symbol === co);
+  if (target) openDrawer(target);
+}
+init();
+</script>
+</body>
+</html>
