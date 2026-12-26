@@ -197,6 +197,28 @@ td.rank { color: var(--text-2); width: 36px; font-variant-numeric: tabular-nums;
 .hint { color: var(--text-2); font-size: 13px; }
 details.about { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
 details.about summary { cursor: pointer; font-weight: 600; }
+/* Help */
+.drawer.help { z-index: 11; }
+.q {
+  display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px;
+  border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+  font-size: 11px; font-weight: 700; cursor: pointer; padding: 0; margin-left: 4px; vertical-align: 1px; flex: none;
+}
+.q:hover { color: var(--text); border-color: var(--text-2); }
+.kpi .label { display: flex; align-items: center; justify-content: space-between; }
+.lead { font-size: 15px; margin: 8px 0 4px; }
+.help h3 { font-size: 16px; margin: 26px 0 6px; }
+.help-item { border-top: 1px solid var(--grid); padding: 10px 8px; margin: 0 -8px; border-radius: 8px; transition: background .6s; }
+.help-item h4 { margin: 0 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.help-item p { margin: 3px 0; }
+.help-item .how { color: var(--text-2); }
+.help-item.flash { background: var(--accent-wash); transition: none; }
+.scale { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+.scale span { font-size: 12px; border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; background: var(--page); }
+.help ol, .help ul { padding-left: 20px; margin: 4px 0; }
+.help li { margin: 3px 0; }
+.callout { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.note-link { margin-left: 6px; }
 footer { color: var(--text-2); font-size: 12px; padding: 8px 0 40px; }
 
 @media (max-width: 980px) {
@@ -224,6 +246,7 @@ footer { color: var(--text-2); font-size: 12px; padding: 8px 0 40px; }
       </div>
       <div class="actions">
         <button class="icon-btn" id="csv" title="Lataa näkymä CSV-tiedostona">⤓ <span class="txt">CSV</span></button>
+        <button class="icon-btn" id="help-btn" title="Tulkintaohje">? <span class="txt">Ohje</span></button>
         <button class="icon-btn" id="theme" title="Vaihda teema" aria-label="Vaihda vaalea tai tumma teema">◐</button>
       </div>
     </div>
@@ -253,12 +276,12 @@ footer { color: var(--text-2); font-size: 12px; padding: 8px 0 40px; }
       <label><input type="checkbox" id="c-warn"> Piilota ⚠ tarkistettavat</label>
       <label><input type="checkbox" id="c-new"> Vain uudet</label>
       <label><input type="checkbox" id="c-all"> Ohita seulonta (näytä kaikki yhtiöt)</label>
-      <span class="spacer"><button class="link-btn" id="reset">Palauta oletukset</button></span>
+      <span class="spacer"><button class="link-btn" data-help="h-filters">Mitä rajat tarkoittavat?</button><button class="link-btn" id="reset">Palauta oletukset</button></span>
     </div>
   </section>
 
   <section class="table-card">
-    <div class="table-head"><h2 id="table-title">Ehdokkaat</h2><span class="muted" id="table-note"></span></div>
+    <div class="table-head"><h2 id="table-title">Ehdokkaat</h2><span class="muted" id="table-note"></span><button class="link-btn" style="margin-left:auto" data-help="h-metrics">Mitä sarakkeet tarkoittavat?</button></div>
     <div class="scroll">
       <table>
         <thead><tr id="thead"></tr></thead>
@@ -269,17 +292,10 @@ footer { color: var(--text-2); font-size: 12px; padding: 8px 0 40px; }
     <div class="more" id="more" hidden><button class="link-btn" id="more-btn"></button></div>
   </section>
 
-  <details class="about">
-    <summary>Miten luvut lasketaan?</summary>
-    <ul class="notes">
-      <li><b>EV</b> = markkina-arvo + korolliset velat (sis. vuokravelat) + määräysvallattomat osuudet − käteinen ja lyhytaikaiset sijoitukset.</li>
-      <li><b>EBIT</b> = liikevoitto viimeiseltä neljältä kvartaalilta. Merkintä <span class="badge">FY</span> = viimeisin tilikausi, koska neljää peräkkäistä kvartaalia ei ollut saatavilla.</li>
-      <li><span class="badge warn">⚠ tarkista</span> = yksi kvartaali on yli 60 % vuoden EBITistä (kertaerä?) tai EBIT-marginaali on yli 50 %.</li>
-      <li><span class="badge new">Uusi</span> = nousi oletusseulan listalle viimeisimmässä ajossa.</li>
-      <li>Saman yhtiön osakelajit on yhdistetty ja kaksoislistatut yhtiöt näytetään vain kerran. Rahoitusala ei ole mukana.</li>
-      <li>Rahamäärät miljoonina euroina. Data: Yahoo Finance, päivitys joka pörssipäivä pörssien sulkeuduttua.</li>
-    </ul>
-  </details>
+  <div class="callout">
+    <span>Matala EV/EBIT = osake on halpa suhteessa yhtiön liikevoittoon. Lista on lähtökohta omalle tutkimukselle, ei ostolista.</span>
+    <button class="link-btn" data-help="">Lue tulkintaohje</button>
+  </div>
 
   <footer>
     Luvut on laskettu automaattisesti ja voivat sisältää virheitä. Tarkista aina yhtiön omista raporteista. Ei sijoitussuositus.
@@ -300,6 +316,141 @@ footer { color: var(--text-2); font-size: 12px; padding: 8px 0 40px; }
   <dl class="dl" id="d-dl"></dl>
   <h3>Linkit</h3>
   <div class="row" id="d-links"></div>
+</aside>
+
+<aside class="drawer help" id="help" role="dialog" aria-modal="true" aria-labelledby="h-title" aria-hidden="true">
+  <button class="icon-btn close" id="h-close" aria-label="Sulje ohje">✕</button>
+  <h2 id="h-title">Tulkintaohje</h2>
+  <p class="lead">Skanneri etsii pohjoismaisia yhtiöitä, joiden osake on <b>halpa suhteessa yhtiön liikevoittoon</b>. Lista on lähtökohta omalle tutkimukselle – ei ostolista.</p>
+
+  <h3 id="h-start">Näin käytät</h3>
+  <ol>
+    <li>Katso listaa: halvimmat (matalin EV/EBIT) ovat ylimpänä.</li>
+    <li>Säädä rajoja liukusäätimillä, jos haluat tiukemman tai väljemmän listan.</li>
+    <li>Klikkaa yhtiötä: näet sen luvut, huomiot ja EV/EBIT:n kehityksen.</li>
+    <li>Tarkista kiinnostavat yhtiöt aina niiden omista osavuosikatsauksista.</li>
+  </ol>
+
+  <h3 id="h-metrics">Tunnusluvut</h3>
+
+  <div class="help-item" id="h-ev_ebit">
+    <h4>EV/EBIT</h4>
+    <p>Yrityksen hinta jaettuna sen vuoden liikevoitolla. Kertoo karkeasti, monenko vuoden liikevoitolla koko yrityksen hinta maksaisi itsensä takaisin.</p>
+    <p class="how"><b>Mitä pienempi, sitä halvempi.</b> Suuntaa antava asteikko:</p>
+    <div class="scale"><span>alle 8 halpa</span><span>8–12 kohtuullinen</span><span>12–18 tavanomainen</span><span>yli 18 kallis</span></div>
+    <p class="how">Kasvuyhtiöillä luku on usein korkea syystä. Jos luku puuttuu, yhtiö tekee tappiota eikä lukua voi laskea.</p>
+  </div>
+
+  <div class="help-item" id="h-yield">
+    <h4>EBIT-tuotto</h4>
+    <p>EV/EBIT käänteisenä prosenttina (1 ÷ EV/EBIT). Esimerkiksi EV/EBIT 10 = EBIT-tuotto 10 %.</p>
+    <p class="how"><b>Isompi on parempi.</b> Vertaa korkoihin: jos tuotto on selvästi korkeampi kuin turvallisen sijoituksen korko, osake voi olla halpa.</p>
+  </div>
+
+  <div class="help-item" id="h-ev">
+    <h4>EV (yritysarvo)</h4>
+    <p>Hinta koko yrityksestä: <b>markkina-arvo + velat − kassa</b>. Ostaja perii yhtiön velat ja kassan, joten velka nostaa ja kassa laskee hintaa.</p>
+    <p class="how">Siksi EV/EBIT on reilumpi vertailu kuin P/E: velkainen ja velaton yhtiö ovat samalla viivalla.</p>
+  </div>
+
+  <div class="help-item" id="h-mcap">
+    <h4>Markkina-arvo (Mcap)</h4>
+    <p>Kaikkien osakkeiden yhteisarvo pörssikurssilla, miljoonina euroina.</p>
+    <p class="how">Pieniä yhtiöitä (alle ~100 M€) seurataan vähemmän, joten niistä löytyy useammin aliarvostusta – mutta myös enemmän riskiä ja kaupankäynti on ohuempaa.</p>
+  </div>
+
+  <div class="help-item" id="h-ebit">
+    <h4>EBIT (12 kk)</h4>
+    <p>Liikevoitto eli tulos ennen korkoja ja veroja, laskettuna viimeiseltä neljältä kvartaalilta. Kertoo, paljonko varsinainen liiketoiminta tuottaa.</p>
+  </div>
+
+  <div class="help-item" id="h-margin">
+    <h4>EBIT-marginaali (EBIT-%)</h4>
+    <p>Kuinka monta senttiä jokaisesta myyntieurosta jää liikevoitoksi.</p>
+    <div class="scale"><span>alle 5 % ohut</span><span>5–15 % tavallinen</span><span>yli 15 % vahva</span><span>yli 50 % ⚠ tarkista</span></div>
+    <p class="how">Ohuella marginaalilla pienikin myynnin lasku voi viedä tuloksen. Vertaa saman toimialan yhtiöihin.</p>
+  </div>
+
+  <div class="help-item" id="h-nd">
+    <h4>Nettovelka/EBIT</h4>
+    <p>Kuinka monen vuoden liikevoitolla yhtiö maksaisi velkansa, kun kassa on vähennetty velasta.</p>
+    <div class="scale"><span>negatiivinen = nettokassa</span><span>0–2 matala</span><span>2–3 kohtalainen</span><span>yli 3 korkea</span></div>
+    <p class="how"><b>Pienempi on turvallisempi.</b> Negatiivinen luku tarkoittaa, että rahaa on enemmän kuin velkaa. Suuri velka lisää riskiä, jos tulos heikkenee.</p>
+  </div>
+
+  <div class="help-item" id="h-growth">
+    <h4>EBIT-muutos</h4>
+    <p>Viimeisimmän tilikauden liikevoitto verrattuna edelliseen tilikauteen.</p>
+    <p class="how">Kasvava tulos tukee sitä, että halpa hinta on mahdollisuus. Selvä lasku voi tarkoittaa, että halpa hinta on ansaittu. Viiva (–) tarkoittaa, että edellinen vuosi oli tappiollinen, joten muutosta ei voi laskea.</p>
+  </div>
+
+  <div class="help-item" id="h-revenue">
+    <h4>Liikevaihto</h4>
+    <p>Yhtiön myynti viimeisen 12 kuukauden ajalta.</p>
+  </div>
+
+  <div class="help-item" id="h-turnover">
+    <h4>Päivävaihto</h4>
+    <p>Keskimäärin päivässä kaupattujen osakkeiden arvo viimeisen kolmen kuukauden ajalta.</p>
+    <p class="how">Pieni vaihto tarkoittaa, että osakkeita voi olla vaikea ostaa tai myydä kurssia liikuttamatta.</p>
+  </div>
+
+  <div class="help-item" id="h-days">
+    <h4>Pv listalla</h4>
+    <p>Monenako päivänä yhtiö on läpäissyt oletusseulan.</p>
+    <p class="how">Pitkään listalla pysynyt yhtiö voi olla unohdettu helmi – tai markkina tietää jotain, mitä luvut eivät näytä.</p>
+  </div>
+
+  <h3 id="h-badges">Merkit</h3>
+
+  <div class="help-item" id="h-new">
+    <h4><span class="badge new">Uusi</span></h4>
+    <p>Nousi oletusseulan listalle viimeisimmässä päivityksessä.</p>
+  </div>
+
+  <div class="help-item" id="h-fy">
+    <h4><span class="badge">FY</span></h4>
+    <p>EBIT on viimeiseltä tilikaudelta, koska neljää peräkkäistä kvartaalia ei ollut saatavilla (esim. yhtiö raportoi vain puolivuosittain). Luku voi olla jopa vuoden vanha.</p>
+  </div>
+
+  <div class="help-item" id="h-warn">
+    <h4><span class="badge warn">⚠ tarkista</span></h4>
+    <p>Liikevoitto voi näyttää paremmalta kuin se todellisuudessa on, jolloin EV/EBIT näyttää liian halvalta. Merkki ei poista yhtiötä listalta. Se tulee kahdesta syystä:</p>
+    <p><b>1. Yksi kvartaali on yli 60 % vuoden liikevoitosta.</b> Normaalisti yksi kvartaali on noin neljännes. Syy on usein kertaerä, kuten myyntivoitto, lisenssimaksu tai korvaus. Yli 100 % tarkoittaa, että muut kvartaalit olivat tappiollisia.</p>
+    <p class="how">Väärä hälytys: kausiyhtiöt, kuten lentoyhtiöt, jotka tekevät tuloksensa kesällä.</p>
+    <p><b>2. EBIT-marginaali on yli 50 %.</b> Harvinaista, voi johtua kertaerästä.</p>
+    <p class="how">Väärä hälytys: öljyntuottajat, tankkerivarustamot huippusuhdanteessa ja ohjelmistoyhtiöt, joilla korkea marginaali on aito.</p>
+    <p><b>Mitä tehdä:</b> avaa yhtiön viimeisin osavuosikatsaus ja etsi kertaerät (usein "vertailukelpoinen" tai "oikaistu liikevoitto"). Jos tulos ei toistu, laske EV/EBIT ilman sitä – luku voi muuttua paljon.</p>
+  </div>
+
+  <h3 id="h-filters">Suodattimet</h3>
+  <p>Liukusäätimillä päätät, mitkä yhtiöt näytetään. <span id="h-defaults"></span></p>
+  <ul>
+    <li><b>EV/EBIT enintään</b> – kuinka halpoja yhtiöitä haetaan. Pienempi raja = tiukempi lista.</li>
+    <li><b>EBIT-marginaali vähintään</b> – karsii yhtiöt, joiden kannattavuus on hyvin ohut.</li>
+    <li><b>Nettovelka/EBIT enintään</b> – karsii raskaasti velkaantuneet.</li>
+    <li><b>EBIT-muutos vähintään</b> – karsii yhtiöt, joiden tulos on romahtanut (mahdollinen arvoansa).</li>
+    <li><b>Markkina-arvo vähintään</b> – karsii pienimmät yhtiöt.</li>
+    <li><b>Ohita seulonta</b> – näyttää kaikki yhtiöt, myös kalliit ja tappiolliset.</li>
+  </ul>
+
+  <h3 id="h-pitfalls">Sudenkuopat</h3>
+  <ul>
+    <li><b>Suhdannehuippu:</b> öljy-, kaivos-, metsä- ja varustamoyhtiöiden EV/EBIT on usein matalimmillaan juuri silloin, kun tulos on huipussaan ja kääntymässä laskuun.</li>
+    <li><b>Arvoansa:</b> halpa voi olla halpa syystä – laskeva tulos, heikkenevä kilpailuasema tai liikaa velkaa.</li>
+    <li><b>Kertaerät:</b> raportoitu liikevoitto voi sisältää myyntivoittoja tai alaskirjauksia. Katso ⚠-merkki.</li>
+    <li><b>Data:</b> luvut tulevat Yahoo Financesta automaattisesti ja voivat sisältää virheitä. Uuden osavuosikatsauksen luvut näkyvät muutaman päivän viiveellä.</li>
+    <li><b>Rahoitusala puuttuu:</b> pankit, vakuutusyhtiöt ja sijoitusyhtiöt eivät ole mukana, koska EV/EBIT ei sovellu niihin.</li>
+  </ul>
+
+  <h3 id="h-calc">Miten luvut lasketaan</h3>
+  <ul>
+    <li><b>EV</b> = markkina-arvo + korolliset velat (myös vuokravelat) + määräysvallattomat osuudet − käteinen ja lyhytaikaiset sijoitukset.</li>
+    <li><b>EBIT</b> = liikevoitto neljältä viimeiseltä kvartaalilta, tai viimeiseltä tilikaudelta (FY).</li>
+    <li>Saman yhtiön A- ja B-osakkeet on yhdistetty. Useassa pörssissä listattu yhtiö näytetään vain kerran.</li>
+    <li>Rahamäärät miljoonina euroina. Päivitys joka pörssipäivä pörssien sulkeuduttua.</li>
+  </ul>
+  <p class="hint">Ei sijoitussuositus.</p>
 </aside>
 
 <script>
@@ -529,37 +680,39 @@ async function openDrawer(c) {
 
   const k = $("d-kpis");
   k.replaceChildren();
-  const kpi = (label, value, hero) => k.append(el("div", { class: "kpi" + (hero ? " hero" : "") },
-    el("div", { class: "label", text: label }), el("div", { class: "value", text: value })));
-  kpi("EV/EBIT", c.ev_ebit == null ? "–" : fmt(c.ev_ebit, 1), true);
-  kpi("EBIT-tuotto", c.ev_ebit > 0 ? pct(1 / c.ev_ebit, 1) : "–");
-  kpi("EBIT-marginaali", pct(c.ebit_margin, 1));
-  kpi("Markkina-arvo", fmt(c.market_cap_meur) + " M€");
-  kpi("EV", fmt(c.ev_meur) + " M€");
-  kpi("EBIT (12 kk)", fmt(c.ebit_meur, 1) + " M€");
+  const kpi = (label, value, help, hero) => k.append(el("div", { class: "kpi" + (hero ? " hero" : "") },
+    el("div", { class: "label" }, el("span", { text: label }), qBtn(help, label)),
+    el("div", { class: "value", text: value })));
+  kpi("EV/EBIT", c.ev_ebit == null ? "–" : fmt(c.ev_ebit, 1), "h-ev_ebit", true);
+  kpi("EBIT-tuotto", c.ev_ebit > 0 ? pct(1 / c.ev_ebit, 1) : "–", "h-yield");
+  kpi("EBIT-marginaali", pct(c.ebit_margin, 1), "h-margin");
+  kpi("Markkina-arvo", fmt(c.market_cap_meur) + " M€", "h-mcap");
+  kpi("EV", fmt(c.ev_meur) + " M€", "h-ev");
+  kpi("EBIT (12 kk)", fmt(c.ebit_meur, 1) + " M€", "h-ebit");
 
   const notes = $("d-notes");
   notes.replaceChildren();
-  const note = (t) => notes.append(el("li", { text: t }));
-  if (c.warnings.includes("one_quarter")) note("Yksi kvartaali muodostaa yli 60 % vuoden EBITistä – mahdollinen kertaerä (esim. myyntivoitto tai lisenssitulo).");
-  if (c.warnings.includes("high_margin")) note("EBIT-marginaali on yli 50 %. Tavallista esim. öljyntuottajilla, mutta voi myös viitata kertaerään.");
-  if (c.ebit_source === "FY") note(`EBIT on tilikaudelta, joka päättyi ${fmtDate(c.ebit_period_end)} (neljää peräkkäistä kvartaalia ei saatavilla).`);
-  if (c.net_debt_to_ebit != null && c.net_debt_to_ebit < 0) note("Yhtiöllä on nettokassaa: käteistä enemmän kuin korollista velkaa.");
-  if (c.ebit_growth != null && c.ebit_growth < -0.15) note(`EBIT laski ${pct(-c.ebit_growth)} edellisestä tilikaudesta.`);
-  if (c.sector === "Energy" || c.sector === "Basic Materials") note("Syklinen toimiala: matala EV/EBIT voi kertoa suhdannehuipusta.");
+  const note = (t, help) => notes.append(el("li", {}, t,
+    help ? el("button", { class: "link-btn note-link", type: "button", text: "Mitä tämä tarkoittaa?", onclick: () => openHelp(help) }) : null));
+  if (c.warnings.includes("one_quarter")) note("⚠ Yksi kvartaali on yli 60 % vuoden liikevoitosta – mahdollinen kertaerä (esim. myyntivoitto tai lisenssitulo).", "h-warn");
+  if (c.warnings.includes("high_margin")) note("⚠ EBIT-marginaali on yli 50 %. Aito esim. öljyntuottajilla, mutta voi myös johtua kertaerästä.", "h-warn");
+  if (c.ebit_source === "FY") note(`EBIT on tilikaudelta, joka päättyi ${fmtDate(c.ebit_period_end)} (neljää peräkkäistä kvartaalia ei saatavilla).`, "h-fy");
+  if (c.net_debt_to_ebit != null && c.net_debt_to_ebit < 0) note("Yhtiöllä on nettokassaa: rahaa enemmän kuin korollista velkaa.", "h-nd");
+  if (c.ebit_growth != null && c.ebit_growth < -0.15) note(`Liikevoitto laski ${pct(-c.ebit_growth)} edellisestä tilikaudesta.`, "h-growth");
+  if (c.sector === "Energy" || c.sector === "Basic Materials") note("Syklinen toimiala: matala EV/EBIT voi kertoa suhdannehuipusta.", "h-pitfalls");
   if (c.share_classes && c.share_classes.includes(" ")) note(`Osakelajit yhdistetty: ${c.share_classes}.`);
   if (!notes.children.length) note("Ei automaattisia huomioita.");
 
   const dl = $("d-dl");
   dl.replaceChildren();
-  const row = (t, v) => dl.append(el("dt", { text: t }), el("dd", { text: v }));
-  row("Liikevaihto (12 kk)", fmt(c.revenue_meur) + " M€");
-  row("Nettovelka / EBIT", fmt(c.net_debt_to_ebit, 1));
-  row("EBIT-muutos (tilikausi)", c.ebit_growth == null ? "–" : (c.ebit_growth > 0 ? "+" : "") + pct(c.ebit_growth));
+  const row = (t, v, help) => dl.append(el("dt", {}, t, help ? qBtn(help, t) : null), el("dd", { text: v }));
+  row("Liikevaihto (12 kk)", fmt(c.revenue_meur) + " M€", "h-revenue");
+  row("Nettovelka / EBIT", fmt(c.net_debt_to_ebit, 1), "h-nd");
+  row("EBIT-muutos (tilikausi)", c.ebit_growth == null ? "–" : (c.ebit_growth > 0 ? "+" : "") + pct(c.ebit_growth), "h-growth");
   row("EBIT-jakso päättyi", c.ebit_period_end ? fmtDate(c.ebit_period_end) + (c.ebit_source === "4Q" ? " (4 kvartaalia)" : " (tilikausi)") : "–");
   row("Taseen päivä", c.balance_date ? fmtDate(c.balance_date) : "–");
-  row("Päivävaihto (ka.)", fmt(c.turnover_keur) + " t€");
-  row("Päiviä seulan listalla", String(c.days_on_list || 0));
+  row("Päivävaihto (ka.)", fmt(c.turnover_keur) + " t€", "h-turnover");
+  row("Päiviä seulan listalla", String(c.days_on_list || 0), "h-days");
 
   const links = $("d-links");
   links.replaceChildren(
@@ -586,6 +739,37 @@ function closeDrawer() {
   $("scrim").classList.remove("open");
   if (lastFocus) lastFocus.focus();
 }
+
+/* ---------- help ---------- */
+function qBtn(id, label) {
+  return el("button", { class: "q", type: "button", "aria-label": `Mitä ${label} tarkoittaa?`, title: "Selitys",
+    text: "?", onclick: (e) => { e.stopPropagation(); openHelp(id); } });
+}
+let helpReturn = null, flashTimer = null;
+function openHelp(id) {
+  helpReturn = document.activeElement;
+  const h = $("help");
+  h.classList.add("open");
+  h.setAttribute("aria-hidden", "false");
+  $("scrim").classList.add("open");
+  $("h-close").focus({ preventScroll: true });
+  const target = id && document.getElementById(id);
+  h.scrollTop = target ? target.offsetTop - 16 : 0;
+  document.querySelectorAll(".help-item.flash").forEach((x) => x.classList.remove("flash"));
+  if (target && target.classList.contains("help-item")) {
+    target.classList.add("flash");
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => target.classList.remove("flash"), 900);
+  }
+}
+function closeHelp() {
+  const h = $("help");
+  h.classList.remove("open");
+  h.setAttribute("aria-hidden", "true");
+  if (!$("drawer").classList.contains("open")) $("scrim").classList.remove("open");
+  if (helpReturn) helpReturn.focus();
+}
+const helpOpen = () => $("help").classList.contains("open");
 
 /* ---------- history chart ---------- */
 const NS = "http://www.w3.org/2000/svg";
@@ -733,8 +917,15 @@ function bind() {
   $("more-btn").addEventListener("click", () => { shown += PAGE; renderRows(current); });
   $("csv").addEventListener("click", exportCsv);
   $("d-close").addEventListener("click", closeDrawer);
-  $("scrim").addEventListener("click", closeDrawer);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("drawer").classList.contains("open")) closeDrawer(); });
+  $("h-close").addEventListener("click", closeHelp);
+  $("help-btn").addEventListener("click", () => openHelp(""));
+  document.querySelectorAll("[data-help]").forEach((b) => b.addEventListener("click", () => openHelp(b.dataset.help)));
+  $("scrim").addEventListener("click", () => (helpOpen() ? closeHelp() : closeDrawer()));
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (helpOpen()) closeHelp();
+    else if ($("drawer").classList.contains("open")) closeDrawer();
+  });
   let rTimer;
   window.addEventListener("resize", () => { clearTimeout(rTimer); rTimer = setTimeout(() => { if (chartFor && $("drawer").classList.contains("open")) drawChart(chartFor); }, 150); });
 }
@@ -748,6 +939,9 @@ async function init() {
     return;
   }
   DEFAULTS = DATA.meta.defaults;
+  $("h-defaults").textContent = `Oletusrajat: EV/EBIT enintään ${fmt(DEFAULTS.max_ev_ebit, 0)}, EBIT-marginaali vähintään ` +
+    `${pct(DEFAULTS.min_ebit_margin)}, nettovelka/EBIT enintään ${fmt(DEFAULTS.max_net_debt_to_ebit, 0)}, EBIT-muutos ` +
+    `vähintään ${pct(DEFAULTS.min_ebit_growth)} ja markkina-arvo vähintään ${fmt(DEFAULTS.min_market_cap_meur)} M€.`;
   const m = DATA.meta;
   const open = Object.entries(m.open).filter(([, o]) => o).map(([k]) => EX[k]);
   $("sub").textContent = `Helsinki · Tukholma · Oslo · Kööpenhamina — päivitetty ${fmtDate(m.date)}` +
@@ -760,11 +954,13 @@ async function init() {
     .sort((a, b) => (SECTOR[a] || a).localeCompare(SECTOR[b] || b, "fi"))
     .forEach((s) => sel.append(el("option", { value: s, text: SECTOR[s] || s })));
   state = readHash();
-  const co = new URLSearchParams(location.hash.slice(1)).get("co");
+  const hp = new URLSearchParams(location.hash.slice(1));
+  const co = hp.get("co"), ohje = hp.get("ohje");
   bind();
   update();
   const target = co && DATA.companies.find((c) => c.symbol === co);
   if (target) openDrawer(target);
+  if (ohje != null) openHelp(ohje);
 }
 init();
 </script>
