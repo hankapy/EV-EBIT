@@ -1,0 +1,34 @@
+# EV/EBIT-skannerin asetukset
+
+[universe]
+# Yahoo Finance -pörssikoodit: Helsinki, Tukholma, Oslo, Kööpenhamina
+exchanges = ["HEL", "STO", "OSL", "CPH"]
+# EV/EBIT ei kerro pankeista, vakuutusyhtiöistä tai sijoitusyhtiöistä mitään järkevää
+exclude_sectors = ["Financial Services"]
+# Pienimmät yhtiöt ja epälikvidit osakkeet pois (EUR)
+min_market_cap_eur = 50_000_000
+min_avg_daily_turnover_eur = 25_000
+
+[fundamentals]
+# Tilinpäätöstiedot haetaan uudelleen, kun ne ovat tätä vanhempia...
+max_age_days = 30
+# ...tai kun yhtiö on julkaissut tuloksen edellisen haun jälkeen
+refresh_after_earnings = true
+# Montako yhtiötä enintään päivitetään yhdellä ajolla (rajoittaa Yahoon kuormaa)
+max_refresh_per_run = 2500
+workers = 4
+# Kumpaa riviä käytetään EBIT:nä. "Operating Income" = liikevoitto.
+ebit_rows = ["Operating Income", "EBIT"]
+
+[screen]
+# Alihinnoiteltujen ehdokkaiden suodattimet
+max_ev_ebit = 10.0
+min_ebit_margin = 0.03        # vähintään 3 % liikevoittomarginaali
+max_net_debt_to_ebit = 3.0    # nettovelka / EBIT
+min_ebit_growth = -0.30       # EBIT ei saa olla pudonnut yli 30 % edellisestä vuodesta
+top_n = 50
+top_n_per_exchange = 15
+
+[output]
+dir = "results"
+cache_file = "data/fundamentals_cache.json"
