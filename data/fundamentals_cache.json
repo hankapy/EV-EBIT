@@ -847,6 +847,22 @@
   "fetched_at": 1798283639,
   "financial_currency": "EUR"
  },
+ "ASSA-B.ST": {
+  "ebit_ttm": 25624000000.0,
+  "ebit_source": "4Q",
+  "ebit_period_end": "2026-09-30",
+  "ebit_growth": -0.03531575720416924,
+  "ebit_max_quarter_share": 0.2768108023727755,
+  "revenue_ttm": 154088000000.0,
+  "total_debt": 66063000000.0,
+  "cash": 3361000000.0,
+  "minority_interest": 193000000.0,
+  "balance_date": "2026-09-30",
+  "has_balance_sheet": true,
+  "error": null,
+  "fetched_at": 1798584775,
+  "financial_currency": "SEK"
+ },
  "ATCO-A.ST": {
   "ebit_ttm": 35930000000.0,
   "ebit_source": "4Q",
@@ -1918,6 +1934,22 @@
   "error": null,
   "fetched_at": 1798283681,
   "financial_currency": "SEK"
+ },
+ "CARL-B.CO": {
+  "ebit_ttm": 12612000000.0,
+  "ebit_source": "FY",
+  "ebit_period_end": "2025-12-31",
+  "ebit_growth": 0.17310017672774625,
+  "ebit_max_quarter_share": null,
+  "revenue_ttm": 89095000000.0,
+  "total_debt": 60112000000.0,
+  "cash": 9653000000.0,
+  "minority_interest": 2866000000.0,
+  "balance_date": "2026-06-30",
+  "has_balance_sheet": true,
+  "error": null,
+  "fetched_at": 1798584775,
+  "financial_currency": "DKK"
  },
  "CAST.ST": {
   "ebit_ttm": 6222000000.0,
@@ -3519,6 +3551,22 @@
   "fetched_at": 1798283663,
   "financial_currency": "SEK"
  },
+ "FLEXQ.ST": {
+  "ebit_ttm": -22610000.0,
+  "ebit_source": "4Q",
+  "ebit_period_end": "2026-06-30",
+  "ebit_growth": null,
+  "ebit_max_quarter_share": null,
+  "revenue_ttm": 356886000.0,
+  "total_debt": 42650000.0,
+  "cash": 39406000.0,
+  "minority_interest": null,
+  "balance_date": "2026-06-30",
+  "has_balance_sheet": true,
+  "error": null,
+  "fetched_at": 1798584776,
+  "financial_currency": "SEK"
+ },
  "FLS.CO": {
   "ebit_ttm": 2307000000.0,
   "ebit_source": "4Q",
@@ -3662,6 +3710,22 @@
   "error": null,
   "fetched_at": 1798283684,
   "financial_currency": "SEK"
+ },
+ "FRO.OL": {
+  "ebit_ttm": 1931587000.0,
+  "ebit_source": "4Q",
+  "ebit_period_end": "2026-09-30",
+  "ebit_growth": -0.11470594384395061,
+  "ebit_max_quarter_share": 0.34623654021278877,
+  "revenue_ttm": 3203308000.0,
+  "total_debt": 2644309000.0,
+  "cash": 280814000.0,
+  "minority_interest": -472000.0,
+  "balance_date": "2026-09-30",
+  "has_balance_sheet": true,
+  "error": null,
+  "fetched_at": 1798584775,
+  "financial_currency": "USD"
  },
  "FSECURE.HE": {
   "ebit_ttm": 28270000.0,
@@ -4096,8 +4160,19 @@
   "financial_currency": "EUR"
  },
  "HASKO-B.ST": {
-  "error": "no income statement data",
-  "fetched_at": 1798283614,
+  "ebit_ttm": null,
+  "ebit_source": null,
+  "ebit_period_end": null,
+  "ebit_growth": null,
+  "ebit_max_quarter_share": null,
+  "revenue_ttm": 1510800000.0,
+  "total_debt": null,
+  "cash": null,
+  "minority_interest": null,
+  "balance_date": null,
+  "has_balance_sheet": false,
+  "error": null,
+  "fetched_at": 1798584776,
   "financial_currency": "SEK"
  },
  "HAUTO.OL": {
@@ -4179,6 +4254,22 @@
   "error": null,
   "fetched_at": 1798283620,
   "financial_currency": "SEK"
+ },
+ "HEX.OL": {
+  "ebit_ttm": -121230000.0,
+  "ebit_source": "FY",
+  "ebit_period_end": "2025-12-31",
+  "ebit_growth": -1.324641763986,
+  "ebit_max_quarter_share": null,
+  "revenue_ttm": 2955163000.0,
+  "total_debt": 1386950000.0,
+  "cash": 660927000.0,
+  "minority_interest": null,
+  "balance_date": "2026-09-30",
+  "has_balance_sheet": true,
+  "error": null,
+  "fetched_at": 1798584776,
+  "financial_currency": "NOK"
  },
  "HEXA-B.ST": {
   "ebit_ttm": 1102700000.0,
@@ -4322,6 +4413,22 @@
   "has_balance_sheet": true,
   "error": null,
   "fetched_at": 1798283553,
+  "financial_currency": "SEK"
+ },
+ "HPOL-B.ST": {
+  "ebit_ttm": 2588000000.0,
+  "ebit_source": "4Q",
+  "ebit_period_end": "2026-09-30",
+  "ebit_growth": -0.12011349306431274,
+  "ebit_max_quarter_share": 0.28129829984544047,
+  "revenue_ttm": 19602000000.0,
+  "total_debt": 5588000000.0,
+  "cash": 2320000000.0,
+  "minority_interest": null,
+  "balance_date": "2026-09-30",
+  "has_balance_sheet": true,
+  "error": null,
+  "fetched_at": 1798584776,
   "financial_currency": "SEK"
  },
  "HSHP.OL": {
@@ -4723,6 +4830,22 @@
   "error": null,
   "fetched_at": 1798283578,
   "financial_currency": "DKK"
+ },
+ "JIN.OL": {
+  "ebit_ttm": 14165000.0,
+  "ebit_source": "4Q",
+  "ebit_period_end": "2026-06-30",
+  "ebit_growth": 0.28154455869751494,
+  "ebit_max_quarter_share": 0.38969290504765264,
+  "revenue_ttm": 143722000.0,
+  "total_debt": 128356000.0,
+  "cash": 87768000.0,
+  "minority_interest": null,
+  "balance_date": "2026-06-30",
+  "has_balance_sheet": true,
+  "error": null,
+  "fetched_at": 1798584776,
+  "financial_currency": "USD"
  },
  "JM.ST": {
   "ebit_ttm": 99000000.0,
@@ -6229,8 +6352,19 @@
   "financial_currency": "SEK"
  },
  "NGS.OL": {
-  "error": "no income statement data",
-  "fetched_at": 1798283628,
+  "ebit_ttm": null,
+  "ebit_source": null,
+  "ebit_period_end": null,
+  "ebit_growth": null,
+  "ebit_max_quarter_share": null,
+  "revenue_ttm": 400410000.0,
+  "total_debt": null,
+  "cash": null,
+  "minority_interest": null,
+  "balance_date": null,
+  "has_balance_sheet": false,
+  "error": null,
+  "fetched_at": 1798584776,
   "financial_currency": "EUR"
  },
  "NHY.OL": {
@@ -6312,6 +6446,22 @@
   "error": null,
   "fetched_at": 1798283637,
   "financial_currency": "NOK"
+ },
+ "NKT.CO": {
+  "ebit_ttm": 556000000.0,
+  "ebit_source": "4Q",
+  "ebit_period_end": "2026-09-30",
+  "ebit_growth": 0.29107981220657275,
+  "ebit_max_quarter_share": 0.30035971223021585,
+  "revenue_ttm": 3594000000.0,
+  "total_debt": 253000000.0,
+  "cash": 724000000.0,
+  "minority_interest": null,
+  "balance_date": "2026-09-30",
+  "has_balance_sheet": true,
+  "error": null,
+  "fetched_at": 1798584775,
+  "financial_currency": "EUR"
  },
  "NMAN.ST": {
   "ebit_ttm": 417800000.0,
@@ -6891,7 +7041,7 @@
  },
  "OMC.OL": {
   "error": "no income statement data",
-  "fetched_at": 1798283636,
+  "fetched_at": 1798584776,
   "financial_currency": "NOK"
  },
  "OMDA.OL": {
@@ -7359,8 +7509,19 @@
   "financial_currency": "EUR"
  },
  "PJ.ST": {
-  "error": "no income statement data",
-  "fetched_at": 1798283692,
+  "ebit_ttm": null,
+  "ebit_source": null,
+  "ebit_period_end": null,
+  "ebit_growth": null,
+  "ebit_max_quarter_share": null,
+  "revenue_ttm": null,
+  "total_debt": 320967000.0,
+  "cash": 129451000.0,
+  "minority_interest": null,
+  "balance_date": "2026-06-30",
+  "has_balance_sheet": true,
+  "error": null,
+  "fetched_at": 1798584777,
   "financial_currency": "SEK"
  },
  "PLAZ-B.ST": {
@@ -8643,6 +8804,22 @@
   "fetched_at": 1798283603,
   "financial_currency": "USD"
  },
+ "SNI.OL": {
+  "ebit_ttm": 319561000.0,
+  "ebit_source": "4Q",
+  "ebit_period_end": "2026-08-31",
+  "ebit_growth": -0.18121259876056817,
+  "ebit_max_quarter_share": 0.2678549635280901,
+  "revenue_ttm": 2924184000.0,
+  "total_debt": 2330958000.0,
+  "cash": 217453000.0,
+  "minority_interest": 338000.0,
+  "balance_date": "2026-08-31",
+  "has_balance_sheet": true,
+  "error": null,
+  "fetched_at": 1798584776,
+  "financial_currency": "USD"
+ },
  "SNM-SDB.ST": {
   "ebit_ttm": 125363000.0,
   "ebit_source": "4Q",
@@ -8802,6 +8979,22 @@
   "error": null,
   "fetched_at": 1798283656,
   "financial_currency": "EUR"
+ },
+ "SSAB-B.ST": {
+  "ebit_ttm": 7705000000.0,
+  "ebit_source": "4Q",
+  "ebit_period_end": "2026-09-30",
+  "ebit_growth": -0.2449395289624443,
+  "ebit_max_quarter_share": 0.34510058403634003,
+  "revenue_ttm": 100563000000.0,
+  "total_debt": 10959000000.0,
+  "cash": 19771000000.0,
+  "minority_interest": 42000000.0,
+  "balance_date": "2026-09-30",
+  "has_balance_sheet": true,
+  "error": null,
+  "fetched_at": 1798584775,
+  "financial_currency": "SEK"
  },
  "SSABBH.HE": {
   "ebit_ttm": 7705000000.0,
@@ -9556,8 +9749,19 @@
   "financial_currency": "USD"
  },
  "UNIBAP.ST": {
-  "error": "no income statement data",
-  "fetched_at": 1798283670,
+  "ebit_ttm": null,
+  "ebit_source": null,
+  "ebit_period_end": null,
+  "ebit_growth": null,
+  "ebit_max_quarter_share": null,
+  "revenue_ttm": 108874000.0,
+  "total_debt": null,
+  "cash": null,
+  "minority_interest": null,
+  "balance_date": null,
+  "has_balance_sheet": false,
+  "error": null,
+  "fetched_at": 1798584777,
   "financial_currency": "SEK"
  },
  "UPM.HE": {
@@ -9625,8 +9829,19 @@
   "financial_currency": "USD"
  },
  "VARJO.HE": {
-  "error": "no income statement data",
-  "fetched_at": 1798283650,
+  "ebit_ttm": null,
+  "ebit_source": null,
+  "ebit_period_end": null,
+  "ebit_growth": null,
+  "ebit_max_quarter_share": null,
+  "revenue_ttm": null,
+  "total_debt": null,
+  "cash": null,
+  "minority_interest": null,
+  "balance_date": null,
+  "has_balance_sheet": false,
+  "error": null,
+  "fetched_at": 1798584776,
   "financial_currency": "EUR"
  },
  "VBG-B.ST": {
@@ -9807,7 +10022,7 @@
  },
  "VLCC.OL": {
   "error": "no income statement data",
-  "fetched_at": 1798283588,
+  "fetched_at": 1798584776,
   "financial_currency": "USD"
  },
  "VOLCAR-B.ST": {
@@ -10004,7 +10219,7 @@
  },
  "WISA.HE": {
   "error": "no income statement data",
-  "fetched_at": 1798283630,
+  "fetched_at": 1798584776,
   "financial_currency": "EUR"
  },
  "WRT1V.HE": {
