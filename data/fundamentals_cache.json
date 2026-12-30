@@ -7252,6 +7252,22 @@
   "fetched_at": 1798283636,
   "financial_currency": "NOK"
  },
+ "OTOVO.OL": {
+  "ebit_ttm": -458345000.0,
+  "ebit_source": "4Q",
+  "ebit_period_end": "2026-09-30",
+  "ebit_growth": null,
+  "ebit_max_quarter_share": null,
+  "revenue_ttm": 413090000.0,
+  "total_debt": 12958000.0,
+  "cash": 35137000.0,
+  "minority_interest": null,
+  "balance_date": "2026-09-30",
+  "has_balance_sheet": true,
+  "error": null,
+  "fetched_at": 1798671549,
+  "financial_currency": "NOK"
+ },
  "OUT1V.HE": {
   "ebit_ttm": 1000000.0,
   "ebit_source": "4Q",
@@ -10397,6 +10413,22 @@
   "error": null,
   "fetched_at": 1798283569,
   "financial_currency": "DKK"
+ },
+ "ZENA.OL": {
+  "ebit_ttm": -5139000.0,
+  "ebit_source": "FY",
+  "ebit_period_end": "2026-03-31",
+  "ebit_growth": -1.498738354037267,
+  "ebit_max_quarter_share": null,
+  "revenue_ttm": 2327000.0,
+  "total_debt": 53272000.0,
+  "cash": 1872000.0,
+  "minority_interest": -3000.0,
+  "balance_date": "2026-03-31",
+  "has_balance_sheet": true,
+  "error": null,
+  "fetched_at": 1798671549,
+  "financial_currency": "CAD"
  },
  "ZZ-B.ST": {
   "ebit_ttm": 592094000.0,
